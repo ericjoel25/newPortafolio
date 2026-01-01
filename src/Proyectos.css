@@ -1,0 +1,123 @@
+:root {
+  --bg-dark: #0a0e17;
+  --card-bg: #111a2e;
+  --accent-blue: #3b82f6;
+  --text-gray: #94a3b8;
+}
+
+.proyectos-section {
+ /* padding: 60px 0;*/
+  padding: 5rem 0vw;
+  color: white;
+  font-family: 'Inter', system-ui, sans-serif; 
+
+}
+
+.container-header {
+  max-width: 1200px;
+ /* margin: 0 auto 30px;*/
+ /* padding: 0 20px;*/
+}
+
+.titulo-seccion {
+  font-size: 1.8rem;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 15px;
+}
+
+/* --- CONTENEDOR DEL CARRUSEL --- */
+.carrusel-nativo {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px 40px 40px;
+  scroll-snap-type: x mandatory; /* Ajuste automático */
+  scrollbar-width: thin; /* Para Firefox */
+  scrollbar-color: var(--accent-blue) transparent;
+}
+
+/* Estilo de la barra de scroll para Chrome/Safari */
+.carrusel-nativo::-webkit-scrollbar {
+  height: 8px;
+}
+.carrusel-nativo::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 10px;
+}
+.carrusel-nativo::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+
+/* --- TARJETA --- */
+.proyecto-card {
+  flex: 0 0 420px;
+  aspect-ratio: 1/1; /* No permite que la tarjeta se encoja */
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  scroll-snap-align: center; /* Se alinea al centro al scrollear */
+  border: 1px solid #1e293b;
+  transition: transform 0.3s ease;
+}
+
+.proyecto-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-blue);
+}
+
+.img-container {
+  width: 100%;
+  height: 250px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  background: #1e293b;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: 10px;
+  
+}
+
+.proyecto-info h3 {
+  margin: 10px 0 5px;
+  font-size: 1.3rem;
+}
+
+.proyecto-info p {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.proyecto-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-demo, .btn-github {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.btn-demo {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.btn-github {
+  background-color: #1a202c;
+  color: white;
+  border: 1px solid #2d3748;
+}
+
+.btn-demo:hover { background-color: #2563eb; }
+.btn-github:hover { background-color: #2d3748; }
