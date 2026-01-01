@@ -1,0 +1,35 @@
+{
+  "files": {
+    "main.css": "/static/css/main.87abf45c.css",
+    "main.js": "/static/js/main.268e083a.js",
+    "static/js/787.c5eb2a2f.chunk.js": "/static/js/787.c5eb2a2f.chunk.js",
+    "static/media/Eric2.webp": "/static/media/Eric2.5094c1222fb748fb3dd0.webp",
+    "static/media/Ortografia.webp": "/static/media/Ortografia.c4422e5f036436f89844.webp",
+    "static/media/script.webp": "/static/media/script.3bc803525d2212a8df94.webp",
+    "static/media/Granja.webp": "/static/media/Granja.b2fe3085029f32545980.webp",
+    "static/media/prestamos.webp": "/static/media/prestamos.67c28622ff1f205e525f.webp",
+    "static/media/segurida.webp": "/static/media/segurida.15dffce1ef88e720a358.webp",
+    "static/media/Javascript.webp": "/static/media/Javascript.ddfb63bf5bc1a965e786.webp",
+    "static/media/Tauri.webp": "/static/media/Tauri.375b3c5c8e2fc204f4f6.webp",
+    "static/media/phone.webp": "/static/media/phone.8695b6ed1f3cd4f73c89.webp",
+    "static/media/CSS.webp": "/static/media/CSS.ae869dc0776769ad1c8d.webp",
+    "static/media/React.webp": "/static/media/React.fb90c8bf812e67bb4d0f.webp",
+    "static/media/ReactNative.webp": "/static/media/ReactNative.636e5f66a6c5a22649ea.webp",
+    "static/media/HTML.webp": "/static/media/HTML.fb62cde5d80bf10cf195.webp",
+    "static/media/github.webp": "/static/media/github.096f9e06a33e5a8a4417.webp",
+    "static/media/english.webp": "/static/media/english.2f464e7644e5e4e14e4c.webp",
+    "static/media/Firebase.webp": "/static/media/Firebase.7b404b11bc2d2663c0a9.webp",
+    "static/media/spanish.webp": "/static/media/spanish.213b047b6d374f6d4efe.webp",
+    "static/media/sql.webp": "/static/media/sql.6e92429bc331566826d8.webp",
+    "static/media/Expo.webp": "/static/media/Expo.b5b3a8c76155c4dceb5a.webp",
+    "static/media/Git.webp": "/static/media/Git.33d7b780ba96d898907b.webp",
+    "index.html": "/index.html",
+    "main.87abf45c.css.map": "/static/css/main.87abf45c.css.map",
+    "main.268e083a.js.map": "/static/js/main.268e083a.js.map",
+    "787.c5eb2a2f.chunk.js.map": "/static/js/787.c5eb2a2f.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.87abf45c.css",
+    "static/js/main.268e083a.js"
+  ]
+}
