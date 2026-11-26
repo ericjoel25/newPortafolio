@@ -1,157 +1,53 @@
-import { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faFileLines } from '@fortawesome/free-regular-svg-icons';
 import github from '../components/images/github.webp';
 import { contactStyle } from '../utils/styles';
 
-
-
 export function Contact({ language }) {
-  const [formData, setFormData] = useState({ subject: '', email: '', message: '' }); 
-  const [showAlert, setShowAlert] = useState(false); 
-
-
-
-  function handleTextChange({ data, type }) {
-    const value = data.target.value;
-    setFormData({ ...formData, [type]: value })
-
-  }
-
-  async function sendEmail() {
-
-    try {
-
-      if (!formData.email || !formData.message || !formData.subject) {
-
-        setShowAlert(true);
-      }
-
-      const headersList = {
-        "Content-Type": "application/json"
-      };
-
-      const bodyContent = JSON.stringify({
-        "subject": formData.subject,
-        "message": formData.message,
-        "email": formData.email
-      });
-
-      const response = await fetch("https://script.google.com/macros/s/AKfycbwqVg61Ei8xEP84VzG7_dGjueIB8sdzBR36vQWVQHgqMABvsWh9QWeT179pWJRo2gg8Pw/exec?type=1", {
-        mode: 'no-cors',
-        method: "POST",
-        headers: headersList,
-        body: bodyContent
-      });
-
-      const data = await response.text();
-      const json = data === "" ? {} : JSON.parse(data);
-
-      console.log(data);
-
-      setFormData({ subject: '', email: '', message: '' });
-
-    } catch (error) {
-
-      console.log(error.message);
-
-    }
-
-  }
-
-  const title = {
-    en: {
-      title: "Contact me!",
-
-    },
+  const content = {
     es: {
-      title: "¡Contáctame!",
-    }
-  }
-
-
-  function goTo({ URL }) {
-    const a = window.document.createElement("a");
-    a.href = URL;
-    a.target = "_black"
-    a.click();
-  }
-
-
-  function NotificationAlert({visible, showAlert, setShowAlert}) {
-
-    if(!visible) return <></>; 
-
-    return (
-      <section className={contactStyle.notificationAlertBody}>
-        <div className={contactStyle.notificationAlertTexBody}>
-          <p>¡Por favor completa la información!</p>
-          <button 
-            className={contactStyle.notificationAlertBtn}
-            onClick={()=> setShowAlert(false)}
-           >Ok</button>
-        </div>
-      </section>
-    )
-  }
+      eyebrow: 'CONTACTO',
+      title: '¿Tienes una idea?',
+      intro: 'Cuéntame qué tienes en mente. Siempre estoy abierto a conversar sobre productos, colaboraciones y nuevas oportunidades.',
+      email: 'Escríbeme',
+      github: 'GitHub',
+      resume: 'Currículum',
+      footer: 'Diseñado y desarrollado por Eric Joel Marte.',
+    },
+    en: {
+      eyebrow: 'GET IN TOUCH',
+      title: 'Have an idea?',
+      intro: 'Tell me what you have in mind. I’m always open to talking about products, collaborations, and new opportunities.',
+      email: 'Send an email',
+      github: 'GitHub',
+      resume: 'Resume',
+      footer: 'Designed and built by Eric Joel Marte.',
+    },
+  };
+  const text = content[language];
 
   return (
-
-    <main className={contactStyle.container}>
-
-      <section className={contactStyle.card}>
-        <span className={contactStyle.title} >
-          <p>{title[language].title}</p>
-        </span>
+    <footer className={contactStyle.container}>
+      <div className={contactStyle.card}>
+        <p className={contactStyle.eyebrow}>{text.eyebrow}</p>
+        <h2 className={contactStyle.title}>{text.title}</h2>
+        <p className={contactStyle.intro}>{text.intro}</p>
         <div className={contactStyle.ContactIconBody}>
-          <span className={contactStyle.cardBtn} onClick={() => goTo({ URL: "mailto:ericjoelmarte.m@hotmail.com" })}>
+          <a className={contactStyle.cardBtn} href="mailto:ericjoelmarte.m@hotmail.com">
             <FontAwesomeIcon icon={faEnvelope} className={contactStyle.cardIcon} />
-            <span className={contactStyle.cardText}>Email</span>
-          </span>
-       
-          <span className={contactStyle.cardBtn} onClick={() => goTo({ URL: "https://github.com/ericjoel25" })}>
-            <img src={github} className={contactStyle.github} alt='github' />
-            <span className={contactStyle.cardText}>Github</span>
-          </span>
-
-          <span className={contactStyle.cardBtn} onClick={() => goTo({ URL: "/EricJoelMarte.pdf" })}>
-            <FontAwesomeIcon icon={faUser} className={contactStyle.cardIcon} />
-            <span className={contactStyle.cardText}>Resume</span>
-          </span>
-
+            <span>{text.email}</span>
+          </a>
+          <a className={contactStyle.cardBtn} href="https://github.com/ericjoel25" target="_blank" rel="noreferrer">
+            <img src={github} className={contactStyle.github} alt="" />
+            <span>{text.github}</span>
+          </a>
+          <a className={contactStyle.cardBtn} href="/EricJoelMarte.pdf" target="_blank" rel="noreferrer">
+            <FontAwesomeIcon icon={faFileLines} className={contactStyle.cardIcon} />
+            <span>{text.resume}</span>
+          </a>
         </div>
-      </section>
-
-      {/*
-        <section className={contactStyle.card2}>
-          <form className={contactStyle.card2Form}>
-            <input className={contactStyle.card2FormInput}
-              type="email" placeholder="Email"
-              onChange={(value) => handleTextChange({ data: value, type: 'email' })}
-              value={formData.email}
-            />
-            <input className={contactStyle.card2FormInput}
-              type="text" placeholder="subject"
-              onChange={(value) => handleTextChange({ data: value, type: 'subject' })}
-              value={formData.subject}
-            />
-            <textarea className={contactStyle.card2FormInputLarge}
-              type="text" placeholder="Message"
-              onChange={(value) => handleTextChange({ data: value, type: 'message' })}
-              value={formData.message}
-            />
-            <button className={contactStyle.card2Btn} onClick={(e) => {
-              e.preventDefault();
-              sendEmail();
-            }} >Send</button>
-          </form>
-
-          <NotificationAlert visible={showAlert} setShowAlert={setShowAlert}/>
-        </section>
-      */}
-     
-
-    </main>
-
-  )
+      </div>
+      <p className={contactStyle.footerText}>{text.footer}</p>
+    </footer>
+  );
 }
